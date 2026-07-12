@@ -387,6 +387,7 @@ footer{border-top:1px solid var(--line);padding:0 0 2rem;overflow:hidden}
   </div>
   <div class="stats">
     <div class="stat"><div class="num"><span data-count="3">0</span><em>+</em></div><div class="lbl">years shipping</div></div>
+    <div class="stat"><div class="num"><span data-count="10">0</span><em>+</em></div><div class="lbl">clients &amp; companies served</div></div>
     <div class="stat"><div class="num"><span data-count="2000">0</span></div><div class="lbl">req/sec APIs served</div></div>
     <div class="stat"><div class="num"><span data-count="400">0</span><em>+</em></div><div class="lbl">concurrent realtime users</div></div>
     <div class="stat"><div class="num"><span data-count="85">0</span><em>%</em></div><div class="lbl">AI call cost reduced</div></div>
@@ -607,6 +608,7 @@ footer{border-top:1px solid var(--line);padding:0 0 2rem;overflow:hidden}
       <div class="about-facts rv" style="--d:.1s">
         <div class="row"><span class="k">status</span><span class="v ok">● open to projects</span></div>
         <div class="row"><span class="k">base</span><span class="v">Bengaluru, India (IST)</span></div>
+        <div class="row"><span class="k">clients served</span><span class="v">10+ companies</span></div>
         <div class="row"><span class="k">education</span><span class="v">BTech CSE, GNA University</span></div>
         <div class="row"><span class="k">engagement</span><span class="v">fixed-scope / milestone</span></div>
         <div class="row"><span class="k">response time</span><span class="v">&lt; 24 hours</span></div>
@@ -632,11 +634,12 @@ footer{border-top:1px solid var(--line);padding:0 0 2rem;overflow:hidden}
       </div>
       <div class="form-card rv" style="--d:.12s">
         <div class="f-title">send a message</div>
-        <form action="https://formsubmit.co/adityakumarrai.890@gmail.com" method="POST" id="contactForm">
-          <input type="hidden" name="_subject" value="New project inquiry — portfolio">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_next" value="https://adityarai122.github.io/porfolio/?sent=1">
+        <form action="https://api.web3forms.com/submit" method="POST" id="contactForm">
+          <input type="hidden" name="access_key" value="PASTE_ACCESS_KEY_HERE">
+          <input type="hidden" name="subject" value="New project inquiry — portfolio">
+          <input type="hidden" name="from_name" value="Portfolio Contact Form">
+          <input type="hidden" name="redirect" value="https://adityarai122.github.io/porfolio/?sent=1">
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="f-row">
             <div class="field">
               <label for="f-name">Your name</label>
@@ -956,11 +959,45 @@ if(finePtr && !reduced){
   });
 }
 
-/* ---- sent toast ---- */
-if(location.search.indexOf("sent=1") > -1){
+/* ---- contact form (Web3Forms, AJAX) ---- */
+function showToast(html){
   var toast = document.getElementById("toast");
-  setTimeout(function(){ toast.classList.add("show"); }, 600);
+  toast.innerHTML = html;
+  toast.classList.add("show");
   setTimeout(function(){ toast.classList.remove("show"); }, 6000);
+}
+var form = document.getElementById("contactForm");
+if(form && window.fetch){
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var btn = form.querySelector('button[type="submit"]');
+    var old = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = "sending…";
+    var data = {};
+    new FormData(form).forEach(function(v, k){ data[k] = v; });
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify(data)
+    }).then(function(r){ return r.json(); }).then(function(res){
+      btn.disabled = false; btn.innerHTML = old;
+      if(res.success){
+        form.reset();
+        showToast("<b>✓ sent</b> — message received, I'll reply within 24 hours.");
+      }else{
+        showToast("<b style='color:#F87171'>✗ failed</b> — please email me directly: adityakumarrai.890@gmail.com");
+      }
+    }).catch(function(){
+      btn.disabled = false; btn.innerHTML = old;
+      showToast("<b style='color:#F87171'>✗ failed</b> — please email me directly: adityakumarrai.890@gmail.com");
+    });
+  });
+}
+
+/* ---- sent toast (no-JS fallback redirect) ---- */
+if(location.search.indexOf("sent=1") > -1){
+  showToast("<b>✓ sent</b> — message received, I'll reply within 24 hours.");
   history.replaceState(null, "", location.pathname);
 }
 })();

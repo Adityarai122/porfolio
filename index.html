@@ -7,14 +7,14 @@
 <meta name="description" content="Full-stack engineer for hire. Backend, real-time, AI, Web3 and AWS/Azure DevOps. Node.js, Go, Python, React.">
 <style>
 :root{
-  --bg:#F5F3EE; --bg2:#ECE9E1; --card:rgba(255,255,255,.62); --card-solid:#fff;
+  --bg:#F5F3EE; --bg2:#ECE9E1; --card:rgba(255,255,255,.9); --card-solid:#fff;
   --line:rgba(20,22,30,.09); --line2:rgba(20,22,30,.18);
-  --text:#16171D; --muted:#5D6170; --faint:#9296A3;
+  --text:#16171D; --muted:#474B59; --faint:#767B89;
   --accent:#FF5B2E; --accent2:#FF9A3C; --indigo:#4C4DF0; --mint:#19B88A;
   --disp:"Avenir Next","Avenir","Helvetica Neue","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
   --body:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono","JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;
-  --shadow:0 1px 0 rgba(255,255,255,.8) inset,0 20px 50px -24px rgba(30,30,60,.25);
+  --shadow:0 1px 0 #fff inset,0 2px 6px rgba(30,30,60,.06),0 24px 50px -20px rgba(30,30,60,.3);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:5rem}
@@ -61,7 +61,7 @@ section{min-height:100vh;display:flex;align-items:center;padding:7rem 1.25rem 4r
 @keyframes blink{50%{opacity:0}}
 
 /* glass card + 3D tilt */
-.card{background:var(--card);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(255,255,255,.75);
+.card{background:var(--card);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(20,22,30,.1);
   border-radius:22px;box-shadow:var(--shadow);transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .tilt:hover{box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 34px 70px -30px rgba(30,30,80,.38)}
 .tilt>*{transform:translateZ(24px)}
@@ -368,7 +368,7 @@ footer{padding:3rem 1.25rem 2rem;overflow:hidden}
             <div class="field"><label for="f-type">Project type</label><select id="f-type" name="project_type">
               <option>Backend / APIs</option><option>Real-time features</option><option>AI integration</option><option>Web3 / smart contracts</option><option>Cloud / DevOps</option><option>Full-stack app</option><option>Not sure yet</option></select></div>
             <div class="field"><label for="f-budget">Budget</label><select id="f-budget" name="budget">
-              <option>Under $500</option><option selected>$500 – $2,000</option><option>$2,000 – $5,000</option><option>$5,000+</option><option>Let's discuss</option></select></div>
+              <option>Under $150 — simple website</option><option>$150 – $500</option><option selected>$500 – $2,000</option><option>$2,000 – $5,000</option><option>$5,000+</option><option>Let's discuss</option></select></div>
           </div>
           <div class="field"><label for="f-msg">What are you building?</label><textarea id="f-msg" name="message" placeholder="A rough idea is fine." required></textarea></div>
           <button class="btn solid" type="submit">send message →</button>
@@ -545,23 +545,26 @@ scene.add(new THREE.AmbientLight(0xffffff, .6));
 const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(5, 8, 6); scene.add(key);
 const warm = new THREE.PointLight(0xFF7A45, 30, 30); warm.position.set(-6, -3, 4); scene.add(warm);
 
-/* hero object: glossy torus knot inside a glass shell */
+/* hero object: faceted crystal with orbiting nodes */
 const hero = new THREE.Group(); scene.add(hero);
-const knot = new THREE.Mesh(
-  new THREE.TorusKnotGeometry(1.25, .42, 220, 36),
-  new THREE.MeshPhysicalMaterial({ color: 0xFF5B2E, metalness: .25, roughness: .18, clearcoat: 1, clearcoatRoughness: .08, iridescence: .6, iridescenceIOR: 1.4 })
+const core = new THREE.Mesh(
+  new THREE.IcosahedronGeometry(1.3, 0),
+  new THREE.MeshPhysicalMaterial({ color: 0x5B5CF2, metalness: .35, roughness: .14, clearcoat: 1, clearcoatRoughness: .05, iridescence: 1, iridescenceIOR: 1.6, flatShading: true })
 );
-hero.add(knot);
-const shell = new THREE.Mesh(
-  new THREE.IcosahedronGeometry(2.7, 1),
-  new THREE.MeshBasicMaterial({ color: 0x4C4DF0, wireframe: true, transparent: true, opacity: .16 })
-);
-hero.add(shell);
-const ring = new THREE.Mesh(
-  new THREE.TorusGeometry(3.4, .025, 12, 160),
-  new THREE.MeshStandardMaterial({ color: 0x16171D, metalness: .6, roughness: .3 })
-);
-ring.rotation.x = Math.PI / 2.4; hero.add(ring);
+core.add(new THREE.LineSegments(new THREE.EdgesGeometry(core.geometry), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .55 })));
+hero.add(core);
+const orbitDefs = [
+  { r: 2.1, tilt: [1.25, 0, .3], color: 0xFF5B2E, speed: .9 },
+  { r: 2.6, tilt: [.45, .65, -.5], color: 0x19B88A, speed: -.6 },
+  { r: 3.1, tilt: [1.9, -.45, .9], color: 0xFF9A3C, speed: .45 }
+];
+const orbits = orbitDefs.map(d => {
+  const g = new THREE.Group(); g.rotation.set(d.tilt[0], d.tilt[1], d.tilt[2]); hero.add(g);
+  g.add(new THREE.Mesh(new THREE.TorusGeometry(d.r, .012, 8, 220), new THREE.MeshBasicMaterial({ color: d.color, transparent: true, opacity: .5 })));
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(.16, 32, 32), new THREE.MeshPhysicalMaterial({ color: d.color, roughness: .2, clearcoat: 1 }));
+  g.add(ball);
+  return { g, ball, r: d.r, speed: d.speed };
+});
 
 /* floating shapes */
 const palette = [0xFF5B2E, 0xFF9A3C, 0x4C4DF0, 0x19B88A, 0xffffff, 0x16171D];
@@ -606,7 +609,7 @@ const onScroll = () => { const h = document.documentElement; scrollP = h.scrollT
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
 /* hero placement per scroll stage (x, y, scale) */
-const stages = [[2.6, .2, 1], [-3.6, .5, .75], [3.8, -.2, .7], [-3.4, .3, .8], [3.6, 0, .7], [-3.8, -.3, .75], [0, 0, 1.15]];
+const stages = [[2.9, .1, .78], [-4, .4, .5], [4, -.2, .5], [-4, .3, .5], [4, 0, .5], [-4, -.3, .5], [4.2, 2.2, .45]];
 const lerp = (a, b, t) => a + (b - a) * t;
 function stageAt(p){
   const f = p * (stages.length - 1), i = Math.min(stages.length - 2, Math.floor(f)), t = f - i;
@@ -624,13 +627,16 @@ function loop(){
   scrollS += (scrollP - scrollS) * .07;
 
   let [hx, hy, hs] = stageAt(scrollS);
-  if (innerWidth < 960){ hx = hx > 0 ? 2.4 : -2.4; hy += 2.6; hs *= .5; }
+  if (innerWidth < 960){ hx = hx > 0 ? 2.4 : -2.4; hy += 2.6; hs *= .65; }
   hero.position.set(hx + smooth.x * .6, hy - smooth.y * .4 + Math.sin(t * .8) * .12 * sp, 0);
   hero.scale.setScalar(hs);
-  knot.rotation.x = t * .25 * sp + scrollS * 6;
-  knot.rotation.y = t * .35 * sp + smooth.x * 1.2;
-  shell.rotation.y = -t * .12 * sp; shell.rotation.z = scrollS * 3;
-  ring.rotation.z = t * .2 * sp;
+  core.rotation.x = t * .3 * sp + scrollS * 5;
+  core.rotation.y = t * .4 * sp + smooth.x * 1.2;
+  orbits.forEach((o, i) => {
+    const a = t * o.speed * sp + i * 2.1;
+    o.ball.position.set(Math.cos(a) * o.r, Math.sin(a) * o.r, 0);
+    o.g.rotation.z += .002 * sp * (i + 1);
+  });
 
   camera.position.x = smooth.x * 1.4;
   camera.position.y = -scrollS * 28 * .9 - smooth.y * 1;

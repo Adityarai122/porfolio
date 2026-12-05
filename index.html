@@ -624,7 +624,7 @@ function loop(){
   scrollS += (scrollP - scrollS) * .07;
 
   let [hx, hy, hs] = stageAt(scrollS);
-  if (innerWidth < 900){ hx *= .25; hy += 1.6; hs *= .75; }
+  if (innerWidth < 960){ hx = hx > 0 ? 2.4 : -2.4; hy += 2.6; hs *= .5; }
   hero.position.set(hx + smooth.x * .6, hy - smooth.y * .4 + Math.sin(t * .8) * .12 * sp, 0);
   hero.scale.setScalar(hs);
   knot.rotation.x = t * .25 * sp + scrollS * 6;

@@ -85,7 +85,7 @@ section{min-height:100vh;display:flex;align-items:center;padding:7rem 1.25rem 4r
 .persp{perspective:1200px}
 
 /* hero: macbook */
-.hero{height:600vh;height:600svh;position:relative;padding:0;min-height:0;display:block}
+.hero{height:780vh;height:780svh;position:relative;padding:0;min-height:0;display:block}
 .hero-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:1.1rem;padding:5.2rem 1rem 1.6rem;overflow:hidden;
   --mw:min(1100px,96vw,calc((100svh - 9.5rem) * 1.16))}
 .status{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--mono);font-size:.72rem;padding:.45rem .85rem;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid var(--line);box-shadow:var(--shadow)}
@@ -210,9 +210,9 @@ section{min-height:100vh;display:flex;align-items:center;padding:7rem 1.25rem 4r
 .s-f i{width:3.6cqw;height:3.6cqw;border-radius:1cqw;background:linear-gradient(135deg,var(--c1),var(--c2));margin-bottom:.8cqw}
 .s-f b{font-size:max(1.5cqw,7px)} .s-f span{font-size:max(1.1cqw,6px);color:#5d6170}
 .s-dark{margin:0 3cqw;border-radius:2.4cqw;background:#15161C;color:#fff;display:grid;grid-template-columns:repeat(3,1fr) 1.3fr;gap:2cqw;align-items:end;padding:3.4cqw}
-.s-num b{display:block;font-family:var(--disp);font-size:5cqw;font-weight:800;line-height:1;background:linear-gradient(120deg,#FF9A3C,#FF5B2E);-webkit-background-clip:text;background-clip:text;color:transparent}
-.s-num:nth-child(2) b{background-image:linear-gradient(120deg,#7EE0B0,#3BA4F5)}.s-num:nth-child(3) b{background-image:linear-gradient(120deg,#B79CFF,#4C4DF0)}
-.s-num span{font-family:var(--mono);font-size:max(1cqw,5px);color:#9aa0b1}
+.sn-num b{display:block;font-family:var(--disp);font-size:5cqw;font-weight:800;line-height:1;color:#FF8A3C}
+.sn-num:nth-child(2) b{color:#7EE0B0}.sn-num:nth-child(3) b{color:#A99BFF}
+.sn-num span{display:block;margin-top:.6cqw;font-family:var(--mono);font-size:max(1cqw,5px);color:#9aa0b1}
 .s-bars{display:flex;align-items:flex-end;gap:.7cqw;height:9cqw}
 .s-bars i{flex:1;height:var(--h);border-radius:.5cqw .5cqw 0 0;background:linear-gradient(#FF9A3C,#FF5B2E)}
 .s-bars i:nth-child(even){background:linear-gradient(#8A7BFF,#4C4DF0)}
@@ -225,6 +225,10 @@ section{min-height:100vh;display:flex;align-items:center;padding:7rem 1.25rem 4r
 .s-cta{margin:0 3cqw 3cqw;padding:5cqw 3cqw;border-radius:2.4cqw;text-align:center;background:radial-gradient(60% 90% at 50% 0%,rgba(255,154,60,.35),transparent 70%),#fff;box-shadow:0 1cqw 3cqw -1.6cqw rgba(30,30,70,.3)}
 .s-foot{text-align:center;font-family:var(--mono);font-size:max(1cqw,5px);color:#8a8e9b;padding:0 0 3cqw}
 .dock span.launch{animation:launch .9s ease 2}
+.dock span.press{transform:scale(.86)!important;filter:brightness(.82)}
+.dock span.press::after{content:"";position:absolute;inset:-.6cqw;border-radius:1.6cqw;border:max(1px,.25cqw) solid rgba(255,255,255,.9);animation:ring .5s ease-out forwards}
+@keyframes ring{from{opacity:1;transform:scale(.8)}to{opacity:0;transform:scale(1.5)}}
+.scr-cursor{position:absolute;left:0;top:0;width:max(2.4cqw,12px);height:auto;z-index:12;pointer-events:none;opacity:0;transform-origin:0 0;filter:drop-shadow(0 .3cqw .4cqw rgba(0,0,0,.35));margin:-.2cqw 0 0 -.2cqw;transition:scale .1s}
 @keyframes launch{30%{translate:0 -45%}60%{translate:0 0}}
 .dock{position:absolute;bottom:1.4cqw;left:0;right:0;margin:0 auto;width:max-content;display:flex;gap:1cqw;padding:.9cqw;border-radius:2cqw;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.8);box-shadow:0 .6cqw 1.6cqw -.6cqw rgba(20,20,50,.25);z-index:8}
 .dock{align-items:flex-end}
@@ -465,9 +469,9 @@ footer{padding:3rem 1.25rem 2rem;overflow:hidden}
                       <div class="s-f"><i style="--c1:#19B88A;--c2:#6EE7B7"></i><b>AI</b><span>RAG, agents and voice.</span></div>
                     </div></div>
                     <div class="s-dark">
-                      <div class="s-num"><b>23+</b><span>websites shipped</span></div>
-                      <div class="s-num"><b>34+</b><span>clients</span></div>
-                      <div class="s-num"><b>3+</b><span>years</span></div>
+                      <div class="sn-num"><b>23+</b><span>websites shipped</span></div>
+                      <div class="sn-num"><b>34+</b><span>clients</span></div>
+                      <div class="sn-num"><b>3+</b><span>years</span></div>
                       <div class="s-bars"><i style="--h:30%"></i><i style="--h:45%"></i><i style="--h:38%"></i><i style="--h:60%"></i><i style="--h:52%"></i><i style="--h:75%"></i><i style="--h:68%"></i><i style="--h:92%"></i></div>
                     </div>
                     <div class="s-sec"><h3>Recent work</h3><div class="s-shots">
@@ -479,6 +483,7 @@ footer{padding:3rem 1.25rem 2rem;overflow:hidden}
                   </div>
                 </div>
               </div>
+              <svg class="scr-cursor" id="scrCursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v17.2l4.6-4.3 3 6.6 3-1.4-3-6.4h6.3z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>
               <div class="dock" aria-hidden="true"><span class="d-term" id="dockTerm" data-tip="terminal">&gt;_</span><span class="d-web" id="dockWeb" data-tip="browser"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></span><span class="d-code" id="dockCode" data-tip="code editor"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></svg></span><span class="d-ai" data-tip="AI agent"><svg viewBox="0 0 24 24"><path d="M12 3c.6 4.6 3.4 7.4 8 8-4.6.6-7.4 3.4-8 8-.6-4.6-3.4-7.4-8-8 4.6-.6 7.4-3.4 8-8z"/><path d="M19 3v3M17.5 4.5h3"/></svg></span><span class="d-chat" data-tip="messages"><svg viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 012 2v8a2 2 0 01-2 2h-8l-4.5 3.5V17H5a2 2 0 01-2-2V7a2 2 0 012-2z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg></span><span class="sep"></span><span class="d-box" data-tip="containers"><svg viewBox="0 0 24 24"><path d="M4 13h7v7H4zM13 13h7v7h-7zM8.5 4h7v7h-7z"/></svg></span><span class="d-db" data-tip="database"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span></div>
             </div>
           </div>
@@ -724,7 +729,8 @@ footer{padding:3rem 1.25rem 2rem;overflow:hidden}
   var typeTerm = makeTyper(document.getElementById("termBody"), [
     ["p","$ "],["c","whoami\n"],["","full-stack engineer · 3+ yrs\n"],
     ["p","$ "],["c","cat stack.txt\n"],["","node · go · python · react · aws\n"],
-    ["p","$ "],["c","open ./portfolio --editor\n"],["ok","✓ launching code editor…\n"]
+    ["p","$ "],["c","deploy --prod\n"],["ok","✓ built  ✓ tested  ✓ shipped\n"],
+    ["p","$ "],["c","status\n"],["ok","● open to new projects"]
   ]);
   var edGut = document.getElementById("edGut"), edCode = document.getElementById("edCode");
   var typeCode = makeTyper(document.getElementById("edSrc"), [
@@ -757,10 +763,43 @@ footer{padding:3rem 1.25rem 2rem;overflow:hidden}
     w.style.transform = "translate(" + (-4 * back).toFixed(2) + "%," + ((1 - open) * 45 - 3 * back).toFixed(2) + "%) scale(" + ((.06 + .94 * open) * (1 - .06 * back)).toFixed(4) + ")";
     w.style.visibility = open > .001 ? "visible" : "hidden";
   }
+  /* typing runs on its own once a window opens (like before); scrolling past forces it to finish */
+  var autos = { term: { t: 0, s: false, dur: 4600 }, code: { t: 0, s: false, dur: 5200 }, run: { t: 0, s: false, dur: 1300 } };
+  var forced = { term: 0, code: 0, run: 0 };
+  function startAuto(a){
+    if (a.s) return; a.s = true; var t0 = performance.now();
+    (function step(now){ a.t = Math.min(1, (now - t0) / (reduced ? 1 : a.dur)); renderTypes(); if (a.t < 1) requestAnimationFrame(step); })(t0);
+  }
+  function renderTypes(){
+    typeTerm(Math.max(autos.term.t, forced.term));
+    var c = Math.max(autos.code.t, forced.code); typeCode(c);
+    if (c >= 1) startAuto(autos.run);
+    typeRun(Math.max(autos.run.t, forced.run));
+  }
+  /* windows grow out of their dock icon */
+  var dockEl = document.querySelector(".dock"), cursor = document.getElementById("scrCursor");
+  function iconPos(i){
+    var ic = docks[i];
+    return [dockEl.offsetLeft + ic.offsetLeft + ic.offsetWidth / 2, dockEl.offsetTop + ic.offsetTop + ic.offsetHeight / 2];
+  }
+  function computeOrigins(){
+    wins.forEach(function(w, i){
+      var ip = iconPos(i);
+      w.style.transformOrigin = ((ip[0] - w.offsetLeft) / w.offsetWidth * 100).toFixed(1) + "% " + ((ip[1] - w.offsetTop) / w.offsetHeight * 100).toFixed(1) + "%";
+    });
+  }
+  addEventListener("resize", computeOrigins); computeOrigins();
+  function setWin(w, open, back){
+    back = Math.min(1.4, back);
+    w.style.opacity = (Math.min(1, open * 2.2) * (1 - .3 * Math.min(1, back))).toFixed(3);
+    w.style.transform = "translate(" + (-4 * back).toFixed(2) + "%," + (-3 * back).toFixed(2) + "%) scale(" + ((.04 + .96 * open) * (1 - .06 * back)).toFixed(4) + ")";
+    w.style.visibility = open > .001 ? "visible" : "hidden";
+  }
   function heroFrame(){
     var r = heroEl.getBoundingClientRect(), span = r.height - innerHeight;
     var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
-    var e1 = ssr(p, .03, .10), e2 = ssr(p, .25, .32), e3 = ssr(p, .57, .64);
+    /* 1 name · 2 terminal · 3 cursor clicks editor → code types · 4 cursor clicks browser → site scrolls */
+    var e1 = ssr(p, .05, .11), e2 = ssr(p, .385, .44), e3 = ssr(p, .715, .77);
     if (!booted){ e1 = e2 = e3 = 0; }
     heroE = e1; applyMac(); if (e1 > .05) kick();
     hello.style.opacity = (1 - .78 * e1).toFixed(3);
@@ -770,12 +809,32 @@ footer{padding:3rem 1.25rem 2rem;overflow:hidden}
     setWin(wins[1], e2, e3);
     setWin(wins[2], e3, 0);
     if (booted){
-      typeTerm(lin(p, .09, .22));
-      typeCode(lin(p, .32, .50));
-      typeRun(lin(p, .50, .54));
+      if (e1 > .6) startAuto(autos.term);
+      if (e2 > .6) startAuto(autos.code);
+      forced.term = lin(p, .24, .30); forced.code = lin(p, .52, .60); forced.run = lin(p, .60, .63);
+      renderTypes();
       var maxY = Math.max(0, siteEl.offsetHeight - brView.clientHeight);
-      siteEl.style.transform = "translateY(" + (-maxY * ssr(p, .66, .95)).toFixed(1) + "px)";
+      siteEl.style.transform = "translateY(" + (-maxY * ssr(p, .80, .97)).toFixed(1) + "px)";
     }
+    /* on-screen mouse cursor */
+    var sw = cursor.parentNode.offsetWidth, sh = cursor.parentNode.offsetHeight;
+    var C = iconPos(1), W = iconPos(2), x, y, vis, press;
+    if (p < .55){
+      var k = ssr(p, .31, .37);
+      x = sw * .62 + (C[0] - sw * .62) * k; y = sh * .42 + (C[1] - sh * .42) * k;
+      vis = ssr(p, .30, .32) * (1 - ssr(p, .44, .47));
+      press = p > .37 && p < .39;
+    } else {
+      var k2 = ssr(p, .64, .70);
+      x = C[0] + (W[0] - C[0]) * k2; y = C[1] + (W[1] - C[1]) * k2;
+      vis = ssr(p, .62, .64) * (1 - ssr(p, .77, .80));
+      press = p > .70 && p < .72;
+    }
+    if (!booted) vis = 0;
+    cursor.style.opacity = vis.toFixed(3);
+    cursor.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) scale(" + (press ? .8 : 1) + ")";
+    docks[1].classList.toggle("press", p > .37 && p < .39);
+    docks[2].classList.toggle("press", p > .70 && p < .72);
     [e1, e2, e3].forEach(function(e, i){
       var open = e > .05;
       docks[i].classList.toggle("on", open);

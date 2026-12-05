@@ -88,19 +88,29 @@ section{min-height:100vh;display:flex;align-items:center;padding:7rem 1.25rem 4r
 /* hero: macbook */
 .hero{height:260vh;height:260svh;position:relative;padding:0;min-height:0;display:block}
 .hero-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;padding:5.2rem 1rem 1.6rem;overflow:hidden;
-  --mw:min(880px,94vw,calc((100svh - 16rem) * 1.1))}
+  --mw:min(1100px,96vw,calc((100svh - 9.5rem) * 1.16))}
 .status{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--mono);font-size:.72rem;padding:.45rem .85rem;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid var(--line);box-shadow:var(--shadow)}
 .pulse{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(25,184,138,.6);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(25,184,138,0)}100%{box-shadow:0 0 0 0 rgba(25,184,138,0)}}
-.mac-stage{position:relative;width:var(--mw);perspective:3200px;perspective-origin:50% 55%;margin-bottom:calc(var(--mw) * .2);container-type:inline-size}
+.mac-stage{position:relative;width:var(--mw);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;perspective:3200px;perspective-origin:50% 55%;margin-bottom:calc(var(--mw) * .2);container-type:inline-size}
 .mac-stage::after{content:"";position:absolute;left:2%;right:2%;bottom:calc(var(--mw) * -.27);height:calc(var(--mw) * .07);background:radial-gradient(closest-side,rgba(30,30,60,.3),transparent);filter:blur(8px);z-index:-1}
-.mac{position:relative;width:100%;transform-style:preserve-3d;transform:rotateX(var(--rx,-10deg)) scale(var(--ms,1))}
+.mac-stage.dragging{cursor:grabbing}
+.mac{pointer-events:none}.mac *{pointer-events:auto}.mac .win,.mac .win *{pointer-events:none}
+.mac{position:relative;width:100%;transform-style:preserve-3d;transform-origin:50% 100% 30cqw;transform:rotateX(var(--rx,-10deg)) rotateY(var(--ry,0deg)) scale(var(--ms,1))}
+.le{position:absolute;background:linear-gradient(90deg,#9ea2ab,#cdd0d6);}
+.le-l{left:0;top:2cqw;bottom:0;width:.9cqw;transform-origin:0 50%;transform:rotateY(-90deg)}
+.le-r{right:0;top:2cqw;bottom:0;width:.9cqw;transform-origin:100% 50%;transform:rotateY(90deg)}
+.le-t{left:2cqw;right:2cqw;top:0;height:.9cqw;transform-origin:50% 0;transform:rotateX(-90deg);background:linear-gradient(#cdd0d6,#9ea2ab)}
+.bs{position:absolute;background:linear-gradient(#b3b6be,#868a93)}
+.bs-l{left:0;top:0;bottom:3cqw;width:1.6cqw;transform-origin:0 50%;transform:rotateY(-90deg)}
+.bs-r{right:0;top:0;bottom:3cqw;width:1.6cqw;transform-origin:100% 50%;transform:rotateY(90deg)}
+.bs-back{left:0;right:0;top:0;height:1.6cqw;transform-origin:50% 0;transform:rotateX(-90deg)}
 .lid{position:relative;width:100%;aspect-ratio:16/10.5;transform-origin:50% 100%;transform:rotateX(-90deg);transform-style:preserve-3d;transition:transform 2s cubic-bezier(.45,.05,.15,1)}
 .mac.open .lid{transform:rotateX(12deg)}
 .lid-front,.lid-back{position:absolute;inset:0;border-radius:2.6cqw 2.6cqw .5cqw .5cqw;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .lid-front{background:#0b0c0f;padding:1.5cqw 1.5cqw 2.3cqw;box-shadow:inset 0 0 0 .32cqw #c6c9d0,inset 0 0 0 .5cqw #9da1aa}
 .lid-front::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 38%)}
-.lid-back{transform:rotateY(180deg);background:linear-gradient(170deg,#eceef2,#c9ccd3);display:grid;place-items:center;box-shadow:inset 0 0 0 .3cqw #b9bcc4}
+.lid-back{transform:translateZ(-.9cqw) rotateY(180deg);background:linear-gradient(170deg,#eceef2,#c9ccd3);display:grid;place-items:center;box-shadow:inset 0 0 0 .3cqw #b9bcc4}
 .lid-back span{font-family:var(--disp);font-weight:800;font-size:7cqw;color:rgba(20,22,30,.18);letter-spacing:-.04em}
 .base{position:absolute;left:0;right:0;top:calc(100% + .35cqw);height:60cqw;transform-origin:50% 0;transform:rotateX(90deg);transform-style:preserve-3d;
   background:linear-gradient(180deg,#c9ccd3,#e3e5e9 25%,#d8dade);border-radius:0 0 3cqw 3cqw}
@@ -119,13 +129,17 @@ section{min-height:100vh;display:flex;align-items:center;padding:7rem 1.25rem 4r
 .menubar{position:absolute;top:0;left:0;right:0;height:3.6cqw;display:flex;align-items:center;justify-content:space-between;padding:0 2cqw;font-family:var(--body);font-size:max(1.35cqw,7px);color:#2a2b31;background:rgba(255,255,255,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:7}
 .menubar b{margin-right:1.4cqw}.menubar strong{font-weight:600;margin-right:1.6cqw}.menubar i{font-style:normal;margin-right:1.4cqw;color:#55586a}
 .hello{position:absolute;inset:3.6cqw 0 9cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 4cqw;will-change:transform,opacity}
+.scr-status{display:inline-flex;align-items:center;gap:.8cqw;font-family:var(--mono);font-size:max(1.25cqw,7px);padding:.7cqw 1.4cqw;border-radius:99px;background:rgba(255,255,255,.75);border:1px solid var(--line);margin-bottom:1.8cqw}
+.scr-status .pulse{width:max(.9cqw,5px);height:max(.9cqw,5px)}
+.scr-cta{display:flex;gap:1.2cqw;margin-top:3cqw;flex-wrap:wrap;justify-content:center}
+.scr-cta .btn{font-size:max(1.45cqw,9px);padding:max(1.1cqw,6px) max(2.2cqw,11px);gap:.6em}
 .hello-tag{font-family:var(--mono);font-size:max(1.5cqw,8px);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1.4cqw;min-height:1.2em}
 .hello h1{font-size:8.6cqw;font-weight:800;line-height:1;min-height:1em}
 .hello h1 .grad{background:linear-gradient(100deg,var(--accent),var(--accent2) 45%,var(--indigo));-webkit-background-clip:text;background-clip:text;color:transparent}
 .typeline{font-family:var(--mono);font-size:max(2.4cqw,10px);color:var(--muted);margin-top:2cqw;min-height:1.4em}
 .typeline b{color:var(--text);font-weight:600}
 .win{position:absolute;left:50%;top:47%;width:70cqw;height:66%;border-radius:1.4cqw;overflow:hidden;opacity:0;transform-origin:50% 100%;
-  background:rgba(255,255,255,.93);box-shadow:0 2cqw 5cqw -1cqw rgba(20,20,50,.35),0 0 0 1px rgba(0,0,0,.08);font-family:var(--mono);will-change:transform,opacity;z-index:5}
+  background:rgba(255,255,255,.93);box-shadow:0 2cqw 5cqw -1cqw rgba(20,20,50,.35),0 0 0 1px rgba(0,0,0,.08);font-family:var(--mono);will-change:transform,opacity;z-index:5;pointer-events:none}
 .term-bar{display:flex;align-items:center;gap:.7cqw;padding:1.2cqw 1.6cqw;border-bottom:1px solid var(--line);background:rgba(240,240,244,.9)}
 .term-bar i{width:1.2cqw;height:1.2cqw;min-width:6px;min-height:6px;border-radius:50%;background:#FF5F57}.term-bar i:nth-child(2){background:#FEBC2E}.term-bar i:nth-child(3){background:#28C840}
 .term-bar em{font-style:normal;color:var(--faint);margin:0 auto;font-size:max(1.2cqw,7px);transform:translateX(-2cqw)}
@@ -140,12 +154,12 @@ section{min-height:100vh;display:flex;align-items:center;padding:7rem 1.25rem 4r
 .dock span:nth-child(5){background:linear-gradient(135deg,#f5f5f7,#d5d7dc);color:#333}
 .dock span.on::after{content:"";position:absolute;bottom:-.75cqw;left:50%;width:.6cqw;height:.6cqw;min-width:3px;min-height:3px;border-radius:50%;background:#333;transform:translateX(-50%)}
 .hero-cta{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
-.scroll-hint{font-family:var(--mono);font-size:.66rem;letter-spacing:.25em;color:var(--faint);display:flex;align-items:center;gap:.6rem;text-transform:uppercase}
+.scroll-hint{font-family:var(--mono);font-size:.64rem;letter-spacing:.2em;text-align:center;color:var(--faint);display:flex;align-items:center;gap:.6rem;text-transform:uppercase}
 .scroll-hint::after{content:"";width:1px;height:22px;background:linear-gradient(var(--faint),transparent);animation:drip 1.8s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@container (max-width:560px){.win{width:90cqw;height:76%;top:46%}.hello h1{font-size:9.5cqw}}
-@media (max-width:640px){.hero-pin{gap:.9rem;padding-top:5rem}.hero-cta .btn{padding:.7rem 1.1rem;font-size:.8rem}.status{font-size:.64rem}}
-@media (max-height:560px) and (orientation:landscape){.status,.scroll-hint{display:none}.hero-pin{padding-top:4.2rem;--mw:min(880px,92vw,calc((100svh - 9rem) * 1.15))}}
+@container (max-width:560px){.win{width:90cqw;height:76%;top:46%}.hello h1{font-size:9.5cqw}.hello-tag{display:none}.scr-cta{margin-top:2.4cqw}}
+@media (max-width:640px){.hero-pin{gap:.9rem;padding-top:5rem}.scroll-hint{font-size:.58rem;letter-spacing:.12em}}
+@media (max-height:560px) and (orientation:landscape){.scroll-hint{display:none}.hero-pin{padding-top:4.2rem;--mw:min(1100px,92vw,calc((100svh - 6.5rem) * 1.16))}}
 
 /* stats strip */
 section.stats-sec{min-height:0;padding:4rem 1.25rem 2rem}
@@ -185,6 +199,8 @@ section.stats-sec{min-height:0;padding:4rem 1.25rem 2rem}
 .proj{padding:1.8rem;position:relative;overflow:hidden}
 .proj::after{content:"";position:absolute;inset:auto -30% -60% auto;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,154,60,.22),transparent 65%);pointer-events:none}
 .proj:nth-child(2)::after{background:radial-gradient(circle,rgba(76,77,240,.18),transparent 65%)}
+.proj-wide{grid-column:1/-1}
+.proj:nth-child(5)::after{background:radial-gradient(circle,rgba(255,91,46,.18),transparent 65%)}
 .proj:nth-child(3)::after{background:radial-gradient(circle,rgba(25,184,138,.18),transparent 65%)}
 .proj-top{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;margin-bottom:1rem}
 .proj h3{font-size:1.45rem}
@@ -249,7 +265,16 @@ section.stats-sec{min-height:0;padding:4rem 1.25rem 2rem}
 .toast b{color:#6EE7B7}
 
 footer{padding:3rem 1.25rem 2rem;overflow:hidden}
-.ghost-name{font-family:var(--disp);font-weight:800;font-size:clamp(4rem,16vw,13rem);line-height:.85;text-align:center;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px var(--line2)}
+@property --g{syntax:'<percentage>';inherits:true;initial-value:0%}
+.ghost-name{font-family:var(--disp);font-weight:800;font-size:clamp(3.4rem,15.5vw,13rem);line-height:.9;text-align:center;letter-spacing:-.05em;display:flex;justify-content:center;flex-wrap:nowrap;
+  filter:drop-shadow(0 14px 22px rgba(255,91,46,.18)) drop-shadow(0 6px 30px rgba(76,77,240,.14));animation:gshift 9s linear infinite;user-select:none}
+.ghost-name span{display:inline-block;color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(90deg,#FF5B2E,#FF9A3C,#F5C542,#19B88A,#3BA4F5,#4C4DF0,#8A5BF5,#E85BB3,#FF5B2E);background-size:1000% 100%;
+  background-position:calc(var(--i) * 11.1% + var(--g)) 0;animation:wave 3.2s ease-in-out infinite;animation-delay:calc(var(--i) * .13s);transition:scale .3s cubic-bezier(.2,.8,.2,1)}
+.ghost-name span.sp{width:.28em}
+.ghost-name span:hover{scale:1.1}
+@keyframes wave{0%,100%{translate:0 0}50%{translate:0 -7%}}
+@keyframes gshift{to{--g:100%}}
 .foot-row{max-width:1160px;margin:1.5rem auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;font-family:var(--mono);font-size:.74rem;color:var(--faint)}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
@@ -276,19 +301,24 @@ footer{padding:3rem 1.25rem 2rem;overflow:hidden}
 <main>
 <header class="hero" id="top">
   <div class="hero-pin">
-    <span class="status"><span class="pulse"></span>OPEN TO FREELANCE · JAIPUR, IST</span>
-    <div class="mac-stage">
+    <div class="mac-stage" id="macStage">
       <div class="mac" id="mac">
         <div class="lid">
           <div class="lid-back"><span>AR</span></div>
+          <div class="le le-l"></div><div class="le le-r"></div><div class="le le-t"></div>
           <div class="lid-front">
             <div class="screen">
               <div class="notch"></div>
               <div class="menubar"><span><b>◆</b><strong>aditya.rai</strong><i>File</i><i>Edit</i><i>View</i></span><span id="clock"></span></div>
               <div class="hello" id="hello">
+                <span class="scr-status"><span class="pulse"></span>OPEN TO FREELANCE · JAIPUR, IST</span>
                 <div class="hello-tag" id="helloTag"></div>
                 <h1><span id="heroName"></span><span class="caret" id="heroCaret"></span></h1>
                 <div class="typeline">I build <b id="rotor"></b><span class="caret"></span></div>
+                <div class="scr-cta">
+                  <a class="btn solid" href="#contact">start a project →</a>
+                  <a class="btn" href="#work">see the work</a>
+                </div>
               </div>
               <div class="win" id="termWin" aria-hidden="true">
                 <div class="term-bar"><i></i><i></i><i></i><em>aditya@dev — zsh</em></div>
@@ -298,14 +328,10 @@ footer{padding:3rem 1.25rem 2rem;overflow:hidden}
             </div>
           </div>
         </div>
-        <div class="base"><div class="kbd"></div><div class="pad"></div></div>
+        <div class="base"><div class="bs bs-l"></div><div class="bs bs-r"></div><div class="bs bs-back"></div><div class="kbd"></div><div class="pad"></div></div>
       </div>
     </div>
-    <div class="hero-cta">
-      <a class="btn solid" href="#contact">start a project →</a>
-      <a class="btn" href="#work">see the work</a>
-    </div>
-    <span class="scroll-hint">scroll to open terminal</span>
+    <span class="scroll-hint">⟲ drag the laptop to spin 360° · scroll to open terminal</span>
   </div>
 </header>
 
@@ -376,6 +402,11 @@ footer{padding:3rem 1.25rem 2rem;overflow:hidden}
         <p>Microservices for AI estimation, tracking and exports.</p>
         <div class="chips"><span>Node.js</span><span>TypeScript</span><span>MySQL</span><span>AWS S3</span><span>Docker</span></div>
       </article>
+      <article class="card proj proj-wide tilt rv" style="--d:.32s">
+        <div class="proj-top"><div><h3>Websites, designed &amp; delivered</h3><div class="kind">Design + development · freelance clients</div></div><div class="metric"><div class="m-num">23+</div><div class="m-lbl">websites delivered</div></div></div>
+        <p>Designed and shipped 23+ websites end to end — from layout to launch.</p>
+        <div class="chips"><span>UI design</span><span>Responsive</span><span>React</span><span>SEO</span><span>Deploy &amp; hosting</span></div>
+      </article>
     </div>
   </div>
 </section>
@@ -399,10 +430,10 @@ footer{padding:3rem 1.25rem 2rem;overflow:hidden}
     <h2 class="sec-title" data-type="Experience."></h2>
     <div class="exp-grid">
       <div class="timeline persp">
-        <div class="card t-item now rv"><div class="t-date">Present · Jaipur</div><div><h3>Software Engineer <span class="co">— Aria</span></h3><p>Risk platform: 200+ sources, AI summaries, vector search.</p></div></div>
+        <div class="card t-item now rv"><div class="t-date">Present · Jaipur</div><div><h3>Software Engineer <span class="co">— Rohido Media</span></h3><p>TGL Smart Labels: IoT e-paper platform, ~130× faster label pushes.</p></div></div>
         <div class="card t-item rv" style="--d:.06s"><div class="t-date">Mar–Jun 2026 · Bengaluru</div><div><h3>Full Stack Developer <span class="co">— Purple Block AI</span></h3><p>AI calling on LiveKit + LiteLLM, MCP server, ClickHouse.</p></div></div>
         <div class="card t-item rv" style="--d:.12s"><div class="t-date">Sep 2025–Feb 2026 · Kolkata</div><div><h3>Full Stack Developer <span class="co">— JD Jones</span></h3><p>AI-estimation microservices, 5 GB S3 uploads.</p></div></div>
-        <div class="card t-item rv" style="--d:.18s"><div class="t-date">Feb 2024–Aug 2025 · Delhi</div><div><h3>Full Stack Engineer <span class="co">— Home-services startup</span></h3><p>Real-time booking, Go/gRPC APIs at 2,000 req/s.</p></div></div>
+        <div class="card t-item rv" style="--d:.18s"><div class="t-date">Feb 2024–Aug 2025 · Delhi</div><div><h3>Full Stack Engineer <span class="co">— Expertify</span></h3><p>Real-time booking, Go/gRPC APIs at 2,000 req/s.</p></div></div>
         <div class="card t-item rv" style="--d:.24s"><div class="t-date">Jan 2023–Jan 2024 · Delhi</div><div><h3>Software Engineer <span class="co">— Cyberyaan</span></h3><p>Community platform, 35% faster feed, 400+ live users.</p></div></div>
       </div>
       <div class="persp"><div class="card facts tilt rv" style="--d:.1s">
@@ -462,7 +493,7 @@ footer{padding:3rem 1.25rem 2rem;overflow:hidden}
 <div class="toast" id="toast"><b>✓ sent</b> — I'll reply within 24 hours.</div>
 
 <footer>
-  <div class="ghost-name" aria-hidden="true">ADITYA RAI</div>
+  <div class="ghost-name" aria-hidden="true"><span style="--i:0">A</span><span style="--i:1">D</span><span style="--i:2">I</span><span style="--i:3">T</span><span style="--i:4">Y</span><span style="--i:5">A</span><span class="sp" style="--i:6"></span><span style="--i:7">R</span><span style="--i:8">A</span><span style="--i:9">I</span></div>
   <div class="foot-row">
     <span>© 2026 Aditya Rai — Full-Stack Engineer</span>
     <span><a href="https://github.com/Adityarai122" target="_blank" rel="noopener">github.com/Adityarai122</a> · BTech CSE, GNA University</span>
@@ -548,8 +579,7 @@ footer{padding:3rem 1.25rem 2rem;overflow:hidden}
     var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
     var e = Math.min(1, Math.max(0, (p - .08) / .42)); e = e * e * (3 - 2 * e);
     if (!booted) e = 0;
-    mac.style.setProperty("--rx", (-10 + 5 * e).toFixed(2) + "deg");
-    mac.style.setProperty("--ms", (1 + .05 * e).toFixed(3));
+    heroE = e; applyMac(); if (e > .05) kick();
     win.style.opacity = Math.min(1, e * 2.5).toFixed(3);
     win.style.transform = "translate(-50%,-50%) translateY(" + ((1 - e) * 55).toFixed(1) + "%) scale(" + (.06 + .94 * e).toFixed(3) + ")";
     hello.style.opacity = (1 - .78 * e).toFixed(3);
@@ -558,6 +588,53 @@ footer{padding:3rem 1.25rem 2rem;overflow:hidden}
     dockTerm.classList.toggle("on", e > .05);
     if (e > .5 && !termStarted){ termStarted = true; runTerminal(); }
   }
+  /* drag to spin the laptop 360° */
+  var stage = document.getElementById("macStage");
+  var ry = 0, tilt = 0, vy = 0, heroE = 0, dragging = false, moved = false, spinning = false, justDragged = false, sx = 0, sy = 0, lx = 0, ly = 0;
+  function applyMac(){
+    mac.style.setProperty("--rx", (-10 + 5 * heroE + tilt).toFixed(2) + "deg");
+    mac.style.setProperty("--ry", ry.toFixed(2) + "deg");
+    mac.style.setProperty("--ms", (1 + .05 * heroE).toFixed(3));
+  }
+  function spin(){
+    var active = dragging;
+    if (!dragging){
+      if (Math.abs(vy) > .03){ ry += vy; vy *= .94; active = true; }
+      else if (heroE > .05){
+        var target = Math.round(ry / 360) * 360;
+        if (Math.abs(target - ry) > .1 || Math.abs(tilt) > .1){ ry += (target - ry) * .08; tilt *= .9; active = true; }
+        else { ry = target; tilt = 0; }
+      }
+    }
+    applyMac();
+    if (active) requestAnimationFrame(spin); else spinning = false;
+  }
+  function kick(){ if (!spinning){ spinning = true; requestAnimationFrame(spin); } }
+  stage.addEventListener("pointerdown", function(ev){
+    if (ev.button !== 0) return;
+    dragging = true; moved = false; vy = 0; sx = lx = ev.clientX; sy = ly = ev.clientY; kick();
+  });
+  addEventListener("pointermove", function(ev){
+    if (!dragging) return;
+    var dx = ev.clientX - lx, dy = ev.clientY - ly; lx = ev.clientX; ly = ev.clientY;
+    if (!moved && Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) > 6){
+      moved = true; stage.classList.add("dragging");
+      try { stage.setPointerCapture(ev.pointerId); } catch (e) {}
+    }
+    if (!moved) return;
+    ry += dx * .45; vy = dx * .45;
+    if (ev.pointerType === "mouse") tilt = Math.max(-25, Math.min(7, tilt - dy * .2));
+  });
+  function endDrag(){
+    if (!dragging) return;
+    dragging = false; stage.classList.remove("dragging");
+    if (moved){ justDragged = true; setTimeout(function(){ justDragged = false; }, 60); }
+    kick();
+  }
+  addEventListener("pointerup", endDrag); addEventListener("pointercancel", endDrag);
+  stage.addEventListener("click", function(ev){ if (justDragged){ ev.preventDefault(); ev.stopPropagation(); } }, true);
+  stage.addEventListener("dragstart", function(ev){ ev.preventDefault(); });
+
   var heroQueued = false;
   addEventListener("scroll", function(){ if (!heroQueued){ heroQueued = true; requestAnimationFrame(function(){ heroQueued = false; heroFrame(); }); } }, {passive:true});
   addEventListener("resize", heroFrame);
